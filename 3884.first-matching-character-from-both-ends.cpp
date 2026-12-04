@@ -5,16 +5,20 @@
  */
 
 // @lc code=start
-class Solution {
+class Solution
+{
 public:
-    int firstMatchingIndex(string s) {
-        for(int i = 0;i<s.length();i++){
-            if(s[i] == s[s.length() - i - 1]){
-                return i;
-            }
+    int firstMatchingIndex(string s)
+    {
+        int st = 0, end = s.length() - 1;
+        while (st <= end)
+        {
+            if (s[st] == s[end])
+                return st;
+            st++;
+            end--;
         }
         return -1;
     }
 };
 // @lc code=end
-
