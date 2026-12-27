@@ -5,15 +5,22 @@
  */
 
 // @lc code=start
-class Solution {
+class Solution
+{
 public:
-    int singleNumber(vector<int>& nums) {
-        int ans = 0;
-        for(int i: nums){
-            ans ^= i;
+    int singleNumber(vector<int> &nums)
+    {
+        unordered_map<int, int> mp;
+        for (int val : nums)
+        {
+            mp[val]++;
         }
-        return ans;
+        for (auto [k, v] : mp)
+        {
+            if (v == 1)
+                return k;
+        }
+        return -1;
     }
 };
 // @lc code=end
-
