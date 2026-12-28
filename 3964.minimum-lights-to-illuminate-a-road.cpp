@@ -1,0 +1,50 @@
+/*
+ * @lc app=leetcode id=3964 lang=cpp
+ *
+ * [3964] Minimum Lights to Illuminate a Road
+ */
+
+// @lc code=start
+class Solution
+{
+public:
+    int minLights(vector<int> &lights)
+    {
+        int n = lights.size();
+        vector<int> diff(n + 1, 0);
+
+        for (int i = 0; i < n; i++)
+        {
+            if (lights[i] > 0)
+            {
+                int l = max(0, i - lights[i]);
+                int r = min(n - 1, i + lights[i]);
+
+                diff[l]++;
+                diff[r + 1]--;
+            }
+        }
+
+        int ans = 0, coverage = 0, cnt = 0;
+
+        for (int i = 0; i < n; i++)
+        {
+            coverage += diff[i];
+
+            if (coverage == 0)
+            {
+                cnt++;
+            }
+            else
+            {
+                ans += (cnt + 2) / 3;
+                cnt = 0;
+            }
+        }
+
+        ans += (cnt + 2) / 3;
+
+        return ans;
+    }
+};
+// @lc code=end
